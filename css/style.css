@@ -1,0 +1,364 @@
+/* ==========================================================
+   نمونه کار و رزومه — استایل اصلی
+   پالت: سرمه‌ای عمیق + فیروزه‌ای + زعفرانی (فقط برای جزئیات)
+   ========================================================== */
+
+:root {
+  --navy: #0c1a2b;
+  --navy-2: #14283f;
+  --teal: #12a39a;
+  --teal-deep: #0b7d77;
+  --teal-soft: #8fd8d2;
+  --saffron: #f0b44c;
+
+  --bg: #eef2f4;
+  --card: #ffffff;
+  --ink: #0f1b2d;
+  --muted: #5b6776;
+  --line: #dde3e8;
+
+  --radius-lg: 24px;
+  --radius-md: 12px;
+  --shadow: 0 1px 2px rgba(12, 26, 43, .05), 0 12px 32px -12px rgba(12, 26, 43, .14);
+
+  --font: Vazirmatn, Tahoma, "Segoe UI", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.9;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrap {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+a:focus-visible {
+  outline: 3px solid var(--saffron);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+/* ---------- هدر ---------- */
+
+.site-header {
+  position: relative;
+  background:
+    radial-gradient(900px 380px at 85% -10%, rgba(18, 163, 154, .28), transparent 70%),
+    linear-gradient(180deg, var(--navy) 0%, var(--navy-2) 100%);
+  color: #fff;
+  padding: 96px 0 150px;
+  overflow: hidden;
+}
+
+.site-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("../images/pattern.svg") center top / 96px 96px;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 85%);
+  mask-image: linear-gradient(180deg, #000 0%, transparent 85%);
+  pointer-events: none;
+}
+
+.site-header .wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.logo {
+  flex: none;
+  width: 84px;
+  height: 84px;
+  filter: drop-shadow(0 14px 24px rgba(0, 0, 0, .35));
+}
+
+.site-header h1 {
+  font-size: clamp(2.1rem, 5vw, 3.3rem);
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: -.01em;
+}
+
+.site-header p {
+  color: var(--teal-soft);
+  font-size: 1.1rem;
+  margin-top: 6px;
+}
+
+/* تنها حرکت خودکار صفحه: ورود هدر */
+@media (prefers-reduced-motion: no-preference) {
+  .logo { animation: logo-in .8s cubic-bezier(.2, .8, .2, 1) both; }
+  .site-header h1 { animation: text-in .8s .12s cubic-bezier(.2, .8, .2, 1) both; }
+  .site-header p { animation: text-in .8s .24s cubic-bezier(.2, .8, .2, 1) both; }
+}
+
+@keyframes logo-in {
+  from { opacity: 0; transform: rotate(-12deg) scale(.85); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes text-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ---------- بدنه ---------- */
+
+main {
+  position: relative;
+  margin-top: -76px;
+  padding-bottom: 24px;
+}
+
+section {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  padding: 40px;
+  margin-bottom: 28px;
+  scroll-margin-top: 24px;
+}
+
+h2 {
+  font-size: 1.4rem;
+  font-weight: 800;
+  line-height: 1.5;
+  margin-bottom: 6px;
+}
+
+.desc {
+  color: var(--muted);
+  max-width: 62ch;
+}
+
+/* ---------- بخش پروژه‌ها ---------- */
+
+.project {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "title action"
+    "desc  action"
+    "shots shots";
+  column-gap: 32px;
+  align-items: start;
+}
+
+.project h2 { grid-area: title; }
+.project .desc { grid-area: desc; margin-bottom: 28px; }
+.project .shots { grid-area: shots; }
+
+.demo {
+  grid-area: action;
+  align-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+  padding: 8px 22px;
+  color: var(--teal-deep);
+  font-weight: 700;
+  text-decoration: none;
+  border: 1.5px solid var(--teal);
+  border-radius: 999px;
+  white-space: nowrap;
+  transition: background-color .2s, color .2s, border-color .2s;
+}
+
+.demo::after {
+  content: "";
+  width: 14px;
+  height: 14px;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17 7 7 17M7 8v9h9'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17 7 7 17M7 8v9h9'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.demo:hover {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #fff;
+}
+
+/* ---------- تصاویر نمونه‌کار (قاب مرورگر) ---------- */
+
+.shots {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.shot {
+  display: grid;
+  grid-template-rows: 26px 1fr;
+  height: 200px;
+  overflow: hidden;
+  background: #f4f7f9;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  box-shadow: 0 10px 24px -14px rgba(12, 26, 43, .35);
+}
+
+/* نوار بالای قاب مرورگر */
+.shot::before {
+  content: "";
+  background:
+    radial-gradient(circle at 14px 50%, #ff6b5f 0 3.5px, transparent 4px),
+    radial-gradient(circle at 28px 50%, #f6bd3b 0 3.5px, transparent 4px),
+    radial-gradient(circle at 42px 50%, #3ec55b 0 3.5px, transparent 4px),
+    #e6ebef;
+  border-bottom: 1px solid var(--line);
+}
+
+.shot img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit:cover;
+  display: block;
+}
+
+/* حالت خالی: اسکلت ملایم صفحه تا زمانی که عکس گذاشته شود */
+.shot:empty::after {
+  content: "";
+  margin: 14px;
+  border-radius: 6px;
+  background:
+    linear-gradient(#d4dde3, #d4dde3) 0 0 / 46% 10px no-repeat,
+    linear-gradient(#e2e8ec, #e2e8ec) 0 20px / 70% 7px no-repeat,
+    linear-gradient(#e2e8ec, #e2e8ec) 0 34px / 58% 7px no-repeat,
+    linear-gradient(#dfe6ea, #dfe6ea) 0 58px / 31% 58px no-repeat,
+    linear-gradient(#dfe6ea, #dfe6ea) 50% 58px / 31% 58px no-repeat,
+    linear-gradient(#dfe6ea, #dfe6ea) 100% 58px / 31% 58px no-repeat;
+}
+
+/* ---------- بخش رزومه ---------- */
+
+#team {
+  position: relative;
+  background: linear-gradient(180deg, var(--navy) 0%, var(--navy-2) 100%);
+  border-color: var(--navy);
+  color: #fff;
+  overflow: hidden;
+}
+
+#team::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("../images/pattern.svg") 0 0 / 96px 96px;
+  -webkit-mask-image: linear-gradient(200deg, #000 0%, transparent 55%);
+  mask-image: linear-gradient(200deg, #000 0%, transparent 55%);
+  pointer-events: none;
+}
+
+#team > * { position: relative; }
+
+#team h2 { color: #fff; }
+
+#team .desc {
+  color: #a9b8ca;
+  margin-bottom: 28px;
+}
+
+dl {
+  display: grid;
+  grid-template-columns: 230px 1fr;
+  column-gap: 32px;
+}
+
+dt, dd {
+  padding: 18px 0;
+  border-top: 1px solid rgba(255, 255, 255, .11);
+}
+
+dt {
+  position: relative;
+  padding-inline-start: 22px;
+  font-weight: 700;
+  color: #fff;
+}
+
+dt::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 2px;
+  top: 1.45em;
+  width: 8px;
+  height: 8px;
+  background: var(--saffron);
+  transform: rotate(45deg);
+}
+
+dd { color: #c3cfdd; }
+
+dt:first-of-type,
+dt:first-of-type + dd { border-top: 0; }
+
+/* ---------- فوتر ---------- */
+
+.site-footer {
+  display: flex;
+  justify-content: center;
+  padding: 28px 0 44px;
+}
+
+.site-footer img {
+  width: 36px;
+  height: 36px;
+  opacity: .55;
+}
+
+/* ---------- موبایل و تبلت ---------- */
+
+@media (max-width: 860px) {
+  section { padding: 30px 24px; }
+  .shots { gap: 12px; }
+}
+
+@media (max-width: 700px) {
+  .site-header { padding: 56px 0 120px; }
+  .site-header .wrap { gap: 18px; }
+  .logo { width: 64px; height: 64px; }
+
+  main { margin-top: -64px; }
+
+  .wrap { padding: 0 16px; }
+  section { padding: 26px 20px; border-radius: 20px; }
+
+  .project {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "title"
+      "desc"
+      "shots"
+      "action";
+  }
+
+  .shots { grid-template-columns: 1fr; }
+
+  .demo {
+    justify-content: center;
+    margin-top: 22px;
+    width: 100%;
+  }
+
+  dl { grid-template-columns: 1fr; }
+  dt { padding-bottom: 0; }
+  dd { border-top: 0; padding-top: 2px; }
+  dt:first-of-type + dd { padding-top: 2px; }
+}
